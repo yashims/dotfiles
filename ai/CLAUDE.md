@@ -25,12 +25,12 @@
 - 判断・設計・レビューの結論を sub-agent に任せない。成果物は必ずメインループでレビューする
 - 互いに独立した委譲は1メッセージで同時に起動する
 
+## build 実行の抑制 (context 節約)
+- 小さな変更の都度 build しない。変更をまとめ、節目 (実装完了・レビュー前) で1回実行する
+
 # 作業時のルール
-- 作業開始時に必ず `docs/DESIGN.md` を読む。存在する場合は最優先のルールとして扱う
-- worktree のパス: `projectRoot/worktree/<working branch>`
-- document のパス: `projectRoot/docs/`
-- 作業計画のパス: `projectRoot/docs/plans/<working branch>`
-- 作業時は `projectRoot/docs/` を引き継いで worktree ディレクトリで作業する
+- worktree のパス: `~/project/worktrees/<repository>/<working branch>`
+- 作業計画のパス: `<worktree>/docs/plans/<working branch>`
 - worktree で作業する場合、作業計画を参照する。無い場合は作る。情報が足りない場合はオペレーターから収集する
 
 # branch 戦略
@@ -38,24 +38,11 @@
 - base を feature に取り込むときは rebase。conflict を解消できないときは `--no-ff` merge でも可
 - history は「綺麗さ」よりも「正確さ」優先
 
-# コーディングスタイル
-- coding-conventions 準拠
-- 完全修飾は基本的に使用しない。import 推奨
-- 実装後にコードフォーマットを行う
-- Kotlin Coroutines / Flow 前提。Lifecycle を跨ぐ収集は `repeatOnLifecycle` を使う
-- Hilt / DI の component scope、Fragment / ViewModel のライフサイクル差を考慮する
-- `context!!` / `lateinit` を乱用しない
-
-## naming
-- List・配列型: 複数形の naming 禁止。`valueList` のように `値 + List` で命名する
-- Map: 複数形の naming 禁止。`keyToValue` のように `キー名 + To + 値` で命名する
-- メンバプロパティに tmp, data, v など何も説明していない命名を使わない
-
-## コメント
-- インラインコメントは最小限。書く場合は why を書く。what / how はコードから読み取れる
+# コメント
+- インラインコメントは基本的に不要。
+- コードから読み取れない事情(定数の理由、ロジックの根拠等)のみインラインコメントする。
 - コードに関係のないコメントをしない。例: issue 番号、テスト項目番号
 - 公開 API の what (契約・引数・戻り値) は KDoc に記載する
-- how は原則コードで表現し、非自明な場合のみインラインで補足する
 
 # Commit Message
 - Format: `<type>: #<issue number> <summary>`
