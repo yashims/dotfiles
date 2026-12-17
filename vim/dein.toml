@@ -11,9 +11,6 @@ repo = 'Shougo/unite-outline'
 repo = 'scrooloose/nerdtree'
 
 [[plugins]]
-repo = 'Shougo/neocomplcache'
-
-[[plugins]]
 repo = 'Shougo/neosnippet'
 
 [[plugins]]
